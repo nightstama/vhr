@@ -17,6 +17,114 @@
         <module>vhrserver</module>
         <module>mailserver</module>
     </modules>
+    <properties>
+        <encoding>UTF-8</encoding>
+        <java.version>1.8</java.version>
+        <!-- 默认使用开发环境配置 -->
+        <spring.profiles.active>dev</spring.profiles.active>
 
+        <!-- 数据库默认配置 -->
+        <db.url>jdbc:mysql://localhost:3306/vhr?useUnicode=true&amp;characterEncoding=UTF-8&amp;serverTimezone=Asia/Shanghai</db.url>
+        <db.username>root</db.username>
+        <db.password>root</db.password>
 
+        <!-- RabbitMQ默认配置 -->
+        <rabbitmq.username>guest</rabbitmq.username>
+        <rabbitmq.password>guest</rabbitmq.password>
+        <rabbitmq.host>localhost</rabbitmq.host>
+
+        <!-- Redis默认配置 -->
+        <redis.host>localhost</redis.host>
+        <redis.password>root</redis.password>
+
+        <!-- FastDFS默认配置 -->
+        <fastdfs.host>http://localhost/</fastdfs.host>
+    </properties>
+    <profiles>
+        <!-- 开发环境（默认）- 使用公网IP，方便本地开发 -->
+        <profile>
+            <id>dev</id>
+            <activation>
+                <activeByDefault>true</activeByDefault>
+            </activation>
+            <properties>
+                <spring.profiles.active>dev</spring.profiles.active>
+
+                <!-- 开发环境使用公网IP -->
+                <db.url>jdbc:mysql://8.156.85.86:3306/vhr?useUnicode=true&amp;characterEncoding=UTF-8&amp;serverTimezone=Asia/Shanghai</db.url>
+                <db.username>root</db.username>
+                <db.password>root</db.password>
+
+                <rabbitmq.username>guest</rabbitmq.username>
+                <rabbitmq.password>guest</rabbitmq.password>
+                <rabbitmq.host>8.156.85.86</rabbitmq.host>
+
+                <redis.host>8.156.85.86</redis.host>
+                <redis.password>root</redis.password>
+
+                <fastdfs.host>http://192.168.91.128/</fastdfs.host>
+            </properties>
+        </profile>
+
+        <!-- 生产环境 - 使用内网IP，性能更好 -->
+        <profile>
+            <id>prod</id>
+            <properties>
+                <spring.profiles.active>prod</spring.profiles.active>
+
+                <!-- 生产环境使用内网IP -->
+                <db.url>jdbc:mysql://172.27.97.166:3306/vhr?useUnicode=true&amp;characterEncoding=UTF-8&amp;serverTimezone=Asia/Shanghai</db.url>
+                <db.username>root</db.username>
+                <db.password>root</db.password>
+
+                <rabbitmq.username>guest</rabbitmq.username>
+                <rabbitmq.password>guest</rabbitmq.password>
+                <rabbitmq.host>172.27.97.166</rabbitmq.host>
+
+                <redis.host>172.27.97.166</redis.host>
+                <redis.password>root</redis.password>
+
+                <fastdfs.host>http://192.168.91.128/</fastdfs.host>
+            </properties>
+        </profile>
+
+        <!-- 本地环境 - 使用localhost，方便完全本地开发 -->
+        <profile>
+            <id>local</id>
+            <properties>
+                <spring.profiles.active>local</spring.profiles.active>
+
+                <!-- 本地环境使用localhost -->
+                <db.url>jdbc:mysql://localhost:3306/vhr?useUnicode=true&amp;characterEncoding=UTF-8&amp;serverTimezone=Asia/Shanghai</db.url>
+                <db.username>root</db.username>
+                <db.password>root</db.password>
+
+                <rabbitmq.username>guest</rabbitmq.username>
+                <rabbitmq.password>guest</rabbitmq.password>
+                <rabbitmq.host>localhost</rabbitmq.host>
+
+                <redis.host>localhost</redis.host>
+                <redis.password>root</redis.password>
+
+                <fastdfs.host>http://localhost/</fastdfs.host>
+            </properties>
+        </profile>
+    </profiles>
+    <build>
+        <pluginManagement>
+            <plugins>
+                <!-- 资源过滤插件 -->
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-resources-plugin</artifactId>
+                    <configuration>
+                        <delimiters>
+                            <delimiter>@</delimiter>
+                        </delimiters>
+                        <useDefaultDelimiters>false</useDefaultDelimiters>
+                    </configuration>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
 </project>
